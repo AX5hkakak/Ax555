@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مودي ستور | شحن ألعاب فوري ومضمون</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070911;
+      --bg-2: #0d1120;
+      --card: rgba(16, 21, 38, 0.88);
+      --card-hover: rgba(23, 30, 54, 0.96);
+      --text: #f5f7ff;
+      --muted: #98a2c2;
+      --primary: #7c3aed;
+      --primary-2: #06b6d4;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --border: rgba(255, 255, 255, 0.09);
+      --glow: 0 0 35px rgba(124, 58, 237, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.22), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.18), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.10), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* الدخلة الافتتاحية */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(124, 58, 237, 0.32), transparent 55%),
+        radial-gradient(circle at 50% 60%, rgba(6, 182, 212, 0.2), transparent 60%),
+        #05070e;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.65s ease, transform 0.65s ease, visibility 0.65s ease;
+    }
+
+    #intro-overlay.hide {
+      opacity: 0;
+      transform: scale(1.05);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(124, 58, 237, 0.18);
+      border: 1px solid rgba(124, 58, 237, 0.45);
+      color: #ddd6fe;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      animation: pulseGlow 2s infinite;
+    }
+
+    .intro-logo {
+      font-size: clamp(2.4rem, 7vw, 4.6rem);
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #ffffff 10%, #a78bfa 50%, #22d3ee 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 10px 30px rgba(124, 58, 237, 0.35));
+      margin-bottom: 10px;
+    }
+
+    .intro-sub {
+      color: var(--muted);
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 26px;
+    }
+
+    .intro-bar {
+      width: 240px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .intro-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      border-radius: 999px;
+      animation: loadBar 1.7s ease forwards;
+    }
+
+    .skip-intro-btn {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .skip-intro-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      transform: translateY(-1px);
+    }
+
+    @keyframes loadBar {
+      0% { width: 0%; }
+      60% { width: 75%; }
+      100% { width: 100%; }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 rgba(124, 58, 237, 0); }
+      50% { box-shadow: 0 0 22px rgba(124, 58, 237, 0.45); }
+    }
+
+    /* الشريط العلوي */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      background: rgba(7, 9, 17, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      font-weight: 900;
+      box-shadow: var(--glow);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      font-size: 0.78rem;
+      color: #22d3ee;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .cart-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: linear-gradient(135deg, var(--primary), #5b21b6);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 13px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: var(--glow);
+      transition: 0.25s;
+    }
+
+    .cart-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .cart-count {
+      background: var(--accent);
+      color: #090b12;
+      font-weight: 900;
+      font-size: 0.8rem;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      padding: 0 6px;
+    }
+
+    /* القسم الرئيسي */
+    .hero {
+      padding: 58px 0 36px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.6vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #a78bfa, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 24px;
+      max-width: 620px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--glow);
+      transition: 0.25s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 13px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.25s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .features-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .mini-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .mini-box strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 3px;
+    }
+
+    .mini-box span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* كارت الدفع والتواصل السريع */
+    .quick-card {
+      background: linear-gradient(160deg, rgba(22, 29, 52, 0.95), rgba(12, 16, 30, 0.96));
+      border: 1px solid rgba(124, 58, 237, 0.35);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--glow);
+    }
+
+    .quick-card h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .info-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .info-val {
+      font-weight: 800;
+      font-size: 1rem;
+      color: #fff;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .copy-btn {
+      background: rgba(6, 182, 212, 0.16);
+      color: #22d3ee;
+      border: 1px solid rgba(6, 182, 212, 0.4);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: rgba(6, 182, 212, 0.28);
+    }
+
+    .contact-mini-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .wa-btn, .ig-btn {
+      text-decoration: none;
+      padding: 11px 12px;
+      border-radius: 13px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: 0.2s;
+    }
+
+    .wa-btn {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .wa-btn:hover {
+      background: rgba(16, 185, 129, 0.28);
+    }
+
+    .ig-btn {
+      background: rgba(236, 72, 153, 0.16);
+      color: #f9a8d4;
+      border: 1px solid rgba(236, 72, 153, 0.4);
+    }
+
+    .ig-btn:hover {
+      background: rgba(236, 72, 153, 0.26);
+    }
+
+    /* قسم الباقات */
+    .section {
+      padding: 42px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      font-size: 1.7rem;
+      font-weight: 900;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 9px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: linear-gradient(135deg, var(--primary), #5b21b6);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .pkg-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: 0.25s;
+    }
+
+    .pkg-card:hover {
+      background: var(--card-hover);
+      transform: translateY(-4px);
+      border-color: rgba(124, 58, 237, 0.45);
+    }
+
+    .pkg-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .game-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.18);
+      color: #c4b5fd;
+    }
+
+    .hot-badge {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+    }
+
+    .pkg-title {
+      font-size: 1.22rem;
+      font-weight: 900;
+      margin-top: 10px;
+    }
+
+    .pkg-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .pkg-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #22d3ee;
+    }
+
+    .price small {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .add-btn {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .add-btn:hover {
+      opacity: 0.92;
+      transform: scale(1.03);
+    }
+
+    /* خطوات الشحن */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(6, 182, 212, 0.16);
+      color: #22d3ee;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+    }
+
+    .step-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+
+    /* الفوتر */
+    footer {
+      margin-top: 40px;
+      border-top: 1px solid var(--border);
+      background: rgba(8, 11, 20, 0.9);
+      padding: 28px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    /* درج السلة والدفع */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(5px);
+      z-index: 200;
+      display: none;
+      justify-content: flex-start;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 430px;
+      height: 100%;
+      background: #0d1222;
+      border-left: 1px solid var(--border);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .cart-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cart-item strong {
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .cart-item span {
+      font-size: 0.82rem;
+      color: #22d3ee;
+      font-weight: 700;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.07);
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #cbd5e1;
+    }
+
+    .form-group input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .form-group input:focus {
+      border-color: var(--primary-2);
+    }
+
+    .cash-box {
+      background: rgba(124, 58, 237, 0.14);
+      border: 1px solid rgba(124, 58, 237, 0.35);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      line-height: 1.65;
+    }
+
+    .total-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1.1rem;
+      font-weight: 900;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .submit-order-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 14px;
+      font-weight: 900;
+      font-size: 0.98rem;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .ig-track-btn {
+      width: 100%;
+      background: rgba(236, 72, 153, 0.16);
+      color: #f9a8d4;
+      border: 1px solid rgba(236, 72, 153, 0.4);
+      padding: 11px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 500;
+      background: #111827;
+      color: #fff;
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      padding: 11px 18px;
+      border-radius: 13px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: 0.25s;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .features-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الدخلة الافتتاحية -->
+  <div id="intro-overlay">
+    <div class="intro-badge">⚡ شحن فوري • أسعار مميزة</div>
+    <div class="intro-logo">مودي ستور</div>
+    <p class="intro-sub">وجهتك الأسرع لشحن شدات ببجي، جواهر فري فاير، عملات إي فوتبول وتيك توك بكل أمان وسرعة.</p>
+    <div class="intro-bar">
+      <div class="intro-bar-fill"></div>
+    </div>
+    <button class="skip-intro-btn" id="skipIntroBtn">دخول المتجر الآن ←</button>
+  </div>
+
+  <!-- الهيدر -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <div class="brand-icon">م</div>
+        <div class="brand-text">
+          <strong>مودي ستور</strong>
+          <span>شحن ألعاب فوري</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#packages">الباقات</a>
+        <a href="#how-it-works">طريقة الشحن</a>
+        <a href="#contact">التواصل والمتابعة</a>
+      </nav>
+
+      <button class="cart-btn" id="openCartBtn">
+        <span>السلة</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- الهيرو -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-tag">🟢 متاح الآن • تنفيذ فوري للطلبات</div>
+        <h1>اشحن ألعابك بأسرع وقت مع <span>مودي ستور</span></h1>
+        <p>
+          اختر الباقة اللي تناسبك، حوّل على رقم الكاش المعتمد، وأرسل إثبات الدفع وبيانات حسابك لإتمام الشحن في دقائق مع متابعة مستمرة لطلبك.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#packages" class="btn-primary">تصفح الباقات الآن</a>
+          <a href="https://wa.me/201016604204" target="_blank" rel="noopener" class="btn-outline">تواصل واتساب</a>
+        </div>
+
+        <div class="features-row">
+          <div class="mini-box">
+            <strong>⚡ سرعة تنفيذ</strong>
+            <span>توصيل الباقات في أسرع وقت</span>
+          </div>
+          <div class="mini-box">
+            <strong>🛡️ أمان كامل</strong>
+            <span>شحن رسمي ومضمون 100%</span>
+          </div>
+          <div class="mini-box">
+            <strong>📲 متابعة لحظية</strong>
+            <span>متابعة حالة الشحن عبر إنستا</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="quick-card" id="contact">
+        <h2>💳 بيانات الدفع والمتابعة</h2>
+
+        <div class="info-item">
+          <div>
+            <span class="info-label">رقم الكاش للتحويل</span>
+            <strong class="info-val" id="cashNumber">01041837668</strong>
+          </div>
+          <button class="copy-btn" onclick="copyText('01041837668', 'تم نسخ رقم الكاش')">نسخ الرقم</button>
+        </div>
+
+        <div class="info-item">
+          <div>
+            <span class="info-label">رقم الواتساب للطلبات</span>
+            <strong class="info-val">01016604204</strong>
+          </div>
+          <button class="copy-btn" onclick="copyText('01016604204', 'تم نسخ رقم الواتساب')">نسخ الرقم</button>
+        </div>
+
+        <div class="info-item">
+          <div>
+            <span class="info-label">متابعة الشحن على إنستجرام</span>
+            <strong class="info-val">@mody_1235</strong>
+          </div>
+          <button class="copy-btn" onclick="copyText('mody_1235', 'تم نسخ يوزر الإنستا')">نسخ اليوزر</button>
+        </div>
+
+        <div class="contact-mini-btns">
+          <a href="https://wa.me/201016604204" target="_blank" rel="noopener" class="wa-btn">واتساب مودي</a>
+          <a href="https://instagram.com/mody_1235" target="_blank" rel="noopener" class="ig-btn">إنستا @mody_1235</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- الباقات -->
+  <section class="section" id="packages">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>باقات الشحن المتاحة</h2>
+          <p>أضف باقتك للسلة وأكمل الطلب بسهولة</p>
+        </div>
+      </div>
+
+      <div class="tabs" id="categoryTabs">
+        <button class="tab-btn active" data-game="all">الكل</button>
+        <button class="tab-btn" data-game="pubg">ببجي موبايل</button>
+        <button class="tab-btn" data-game="freefire">فري فاير</button>
+        <button class="tab-btn" data-game="efootball">إي فوتبول</button>
+        <button class="tab-btn" data-game="tiktok">تيك توك</button>
+      </div>
+
+      <div class="packages-grid" id="packagesGrid"></div>
+    </div>
+  </section>
+
+  <!-- خطوات الشحن -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>إزاي تشحن من مودي ستور؟</h2>
+          <p>4 خطوات بسيطة وواضحة</p>
+        </div>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>اختر الباقة</h3>
+          <p>حدد اللعبة والباقة المناسبة ليك وأضفها إلى سلة الطلبات.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>حوّل المبلغ كاش</h3>
+          <p>حوّل إجمالي الباقة على رقم الكاش <strong>01041837668</strong>.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>أرسل بياناتك</h3>
+          <p>اكتب الـ ID أو بيانات الحساب وأرسل الطلب على واتساب <strong>01016604204</strong>.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h3>تابع الشحن</h3>
+          <p>تابع حالة شحن طلبك مباشرة عبر إنستجرام <strong>@mody_1235</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الفوتر -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>مودي ستور</strong> — جميع الحقوق محفوظة
+      </div>
+      <div class="footer-links">
+        <a href="tel:01041837668">كاش: 01041837668</a>
+        <a href="https://wa.me/201016604204" target="_blank" rel="noopener">واتساب: 01016604204</a>
+        <a href="https://instagram.com/mody_1235" target="_blank" rel="noopener">إنستجرام: @mody_1235</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- درج السلة -->
+  <div class="drawer-backdrop" id="cartBackdrop">
+    <aside class="drawer" id="cartDrawer">
+      <div>
+        <div class="drawer-head">
+          <h3>🛒 سلة الطلبات</h3>
+          <button class="close-btn" id="closeCartBtn">✕</button>
+        </div>
+
+        <div class="cart-items" id="cartItems"></div>
+
+        <div class="cash-box">
+          <strong>تحويل الكاش:</strong><br>
+          حوّل المبلغ الإجمالي على الرقم: <strong style="color:#22d3ee;">01041837668</strong><br>
+          ثم أرسل طلبك على واتساب <strong>01016604204</strong> وتابع الشحن على إنستجرام <strong>@mody_1235</strong>.
+        </div>
+
+        <div class="form-group">
+          <label for="playerId">الـ ID أو اسم/بيانات الحساب</label>
+          <input type="text" id="playerId" placeholder="مثال: 5123456789" />
+        </div>
+
+        <div class="form-group">
+          <label for="senderCash">الرقم المحوّل منه الكاش (اختياري)</label>
+          <input type="text" id="senderCash" placeholder="مثال: 010xxxxxxxx" />
+        </div>
+      </div>
+
+      <div>
+        <div class="total-row">
+          <span>الإجمالي</span>
+          <span id="cartTotal">0 ج.م</span>
+        </div>
+
+        <button class="submit-order-btn" id="submitOrderBtn">إرسال الطلب عبر واتساب</button>
+        <a href="https://instagram.com/mody_1235" target="_blank" rel="noopener" class="ig-track-btn">
+          متابعة الشحن على إنستجرام (@mody_1235)
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CASH_NUMBER = "01041837668";
+    const WHATSAPP_NUMBER = "201016604204";
+    const INSTAGRAM_USER = "mody_1235";
+
+    const packages = [
+      { id: 1, game: "pubg", gameLabel: "ببجي موبايل", title: "60 UC", desc: "شحن شدات فوري بالـ ID", price: 55, hot: false },
+      { id: 2, game: "pubg", gameLabel: "ببجي موبايل", title: "325 UC", desc: "باقة شحن سريعة بالـ ID", price: 255, hot: true },
+      { id: 3, game: "pubg", gameLabel: "ببجي موبايل", title: "660 UC", desc: "مناسبة للرويال باس والفعاليات", price: 495, hot: false },
+      { id: 4, game: "pubg", gameLabel: "ببجي موبايل", title: "1800 UC", desc: "باقة كبيرة للبكجات والترقيات", price: 1290, hot: true },
+
+      { id: 5, game: "freefire", gameLabel: "فري فاير", title: "100 جوهرة", desc: "شحن جواهر مباشر بالـ ID", price: 55, hot: false },
+      { id: 6, game: "freefire", gameLabel: "فري فاير", title: "310 جوهرة", desc: "باقة شحن سريعة بالـ ID", price: 155, hot: true },
+      { id: 7, game: "freefire", gameLabel: "فري فاير", title: "520 جوهرة", desc: "شحن فوري ومضمون", price: 250, hot: false },
+      { id: 8, game: "freefire", gameLabel: "فري فاير", title: "1060 جوهرة", desc: "باقة مميزة للسكنات والفعاليات", price: 490, hot: true },
+
+      { id: 9, game: "efootball", gameLabel: "إي فوتبول", title: "130 كوينز", desc: "شحن كوينز مباشر", price: 65, hot: false },
+      { id: 10, game: "efootball", gameLabel: "إي فوتبول", title: "550 كوينز", desc: "مناسبة لباقات اللاعبين", price: 245, hot: true },
+      { id: 11, game: "efootball", gameLabel: "إي فوتبول", title: "1040 كوينز", desc: "شحن فوري وموثوق", price: 450, hot: false },
+
+      { id: 12, game: "tiktok", gameLabel: "تيك توك", title: "70 عملة", desc: "شحن عملات تيك توك باليوزر", price: 50, hot: false },
+      { id: 13, game: "tiktok", gameLabel: "تيك توك", title: "350 عملة", desc: "شحن فوري للهدايا والبثوث", price: 230, hot: true },
+      { id: 14, game: "tiktok", gameLabel: "تيك توك", title: "700 عملة", desc: "باقة شحن مميزة", price: 450, hot: false }
+    ];
+
+    let cart = [];
+    let currentGame = "all";
+
+    const introOverlay = document.getElementById("intro-overlay");
+    const skipIntroBtn = document.getElementById("skipIntroBtn");
+    const packagesGrid = document.getElementById("packagesGrid");
+    const tabs = document.querySelectorAll(".tab-btn");
+    const cartBackdrop = document.getElementById("cartBackdrop");
+    const openCartBtn = document.getElementById("openCartBtn");
+    const closeCartBtn = document.getElementById("closeCartBtn");
+    const cartItemsEl = document.getElementById("cartItems");
+    const cartCountEl = document.getElementById("cartCount");
+    const cartTotalEl = document.getElementById("cartTotal");
+    const submitOrderBtn = document.getElementById("submitOrderBtn");
+    const toastEl = document.getElementById("toast");
+
+    function hideIntro() {
+      introOverlay.classList.add("hide");
+    }
+
+    skipIntroBtn.addEventListener("click", hideIntro);
+    setTimeout(hideIntro, 1850);
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2400);
+    }
+
+    function copyText(text, msg) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(msg);
+      }).catch(() => {
+        showToast(text);
+      });
+    }
+
+    function renderPackages() {
+      const list = currentGame === "all"
+        ? packages
+        : packages.filter(item => item.game === currentGame);
+
+      packagesGrid.innerHTML = list.map(pkg => `
+        <article class="pkg-card">
+          <div>
+            <div class="pkg-top">
+              <span class="game-badge">${pkg.gameLabel}</span>
+              ${pkg.hot ? '<span class="hot-badge">الأكثر طلباً</span>' : ''}
+            </div>
+            <h3 class="pkg-title">${pkg.title}</h3>
+            <p class="pkg-desc">${pkg.desc}</p>
+          </div>
+          <div class="pkg-bottom">
+            <div class="price">${pkg.price} <small>ج.م</small></div>
+            <button class="add-btn" onclick="addToCart(${pkg.id})">+ أضف للسلة</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        currentGame = tab.dataset.game;
+        renderPackages();
+      });
+    });
+
+    function addToCart(id) {
+      const pkg = packages.find(p => p.id === id);
+      if (!pkg) return;
+
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...pkg, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`تمت إضافة ${pkg.title} إلى السلة`);
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      cartCountEl.textContent = totalQty;
+      cartTotalEl.textContent = `${totalPrice} ج.م`;
+
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML = `<p style="color:#98a2c2;text-align:center;padding:20px 0;">السلة فارغة حالياً، اختر باقة للبدء.</p>`;
+        return;
+      }
+
+      cartItemsEl.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <strong>${item.gameLabel} — ${item.title}</strong>
+            <span>${item.price * item.qty} ج.م</span>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+            <span style="min-width:18px;text-align:center;font-weight:800;">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    openCartBtn.addEventListener("click", () => cartBackdrop.classList.add("open"));
+    closeCartBtn.addEventListener("click", () => cartBackdrop.classList.remove("open"));
+    cartBackdrop.addEventListener("click", (e) => {
+      if (e.target === cartBackdrop) cartBackdrop.classList.remove("open");
+    });
+
+    submitOrderBtn.addEventListener("click", () => {
+      if (cart.length === 0) {
+        showToast("أضف باقة واحدة على الأقل أولاً");
+        return;
+      }
+
+      const playerId = document.getElementById("playerId").value.trim();
+      const senderCash = document.getElementById("senderCash").value.trim();
+
+      if (!playerId) {
+        showToast("من فضلك اكتب الـ ID أو بيانات الحساب");
+        document.getElementById("playerId").focus();
+        return;
+      }
+
+      const itemsLines = cart.map(i => `• ${i.gameLabel} - ${i.title} (العدد: ${i.qty}) = ${i.price * i.qty} ج.م`).join("\n");
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      const message =
+`طلب جديد من مودي ستور 🎮
+━━━━━━━━━━━━━━━
+الباقات المطلوبة:
+${itemsLines}
+━━━━━━━━━━━━━━━
+الإجمالي: ${totalPrice} ج.م
+بيانات الحساب / ID: ${playerId}
+رقم الكاش المحوّل منه: ${senderCash || "لم يُذكر"}
+تم التحويل على رقم الكاش: ${CASH_NUMBER}
+متابعة الشحن على إنستا: @${INSTAGRAM_USER}`;
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, "_blank", "noopener");
+    });
+
+    renderPackages();
+    updateCartUI();
+  </script>
+</body>
+</html>
